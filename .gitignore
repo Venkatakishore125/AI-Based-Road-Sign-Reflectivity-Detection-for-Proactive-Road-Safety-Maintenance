@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Model weights and generated outputs
+*.pt
+*.onnx
+*.engine
+runs/
+outputs/
+reports/*.csv
+reports/*.mp4
+reports/*.jpg
+reports/*.png
+
+# Secrets and editors
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
