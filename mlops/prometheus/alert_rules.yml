@@ -1,0 +1,48 @@
+groups:
+  - name: traffic-intelligence-alerts
+    interval: 30s
+    rules:
+      - alert: ApplicationUnavailable
+        expr: max_over_time(traffic_intelligence_app_up[1m]) < 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Traffic Intelligence application is unavailable"
+          description: "The application status gauge is down or has not been reported."
+
+      - alert: PrometheusTargetDown
+        expr: up{job="traffic-intelligence"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus cannot scrape the application exporter"
+          description: "The traffic-intelligence Prometheus target is down."
+
+      - alert: HighInferenceLatency
+        expr: histogram_quantile(0.95, sum by (le, source) (rate(traffic_intelligence_inference_seconds_bucket[5m]))) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "YOLO inference latency is high"
+          description: "The 95th percentile inference latency for {{ $labels.source }} exceeds 2 seconds."
+
+      - alert: IncreasedApplicationErrors
+        expr: increase(traffic_intelligence_application_errors_total[5m]) > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Application errors are increasing"
+          description: "More than five application errors were recorded in five minutes."
+
+      - alert: ModelPredictionFailures
+        expr: increase(traffic_intelligence_prediction_failures_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "YOLO prediction failures detected"
+          description: "One or more model prediction failures occurred in the last five minutes."

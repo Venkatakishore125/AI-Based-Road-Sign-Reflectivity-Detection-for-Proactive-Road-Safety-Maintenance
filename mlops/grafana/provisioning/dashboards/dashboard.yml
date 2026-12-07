@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Road Sign MLOps
+    orgId: 1
+    folder: Road Sign Detection
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

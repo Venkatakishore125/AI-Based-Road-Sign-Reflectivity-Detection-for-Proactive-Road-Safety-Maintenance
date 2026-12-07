@@ -1,9 +1,17 @@
+# Python 3.11 recommended (Windows 64-bit)
 --extra-index-url https://download.pytorch.org/whl/cpu
 streamlit==1.67.0
 torch==2.5.1+cpu
 torchvision==0.20.1+cpu
 ultralytics==8.4.222
 opencv-python-headless==4.10.0.84
-pandas==2.2.3
-Pillow>=10.4.0
 numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+Pillow>=10.4.0,<12
+plotly>=5.20,<7
+prometheus-client>=0.20,<1
+mlflow>=3.18,<4
+polars==1.32.3
+openlineage-python>=1.20,<2
+pytest>=8,<9
