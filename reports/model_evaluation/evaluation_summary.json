@@ -1,0 +1,35 @@
+{
+  "status": "BLOCKED",
+  "evaluation_date_utc": "2026-12-07T05:27:27.423327+00:00",
+  "model_checkpoint": "best.pt (local checkpoint; excluded from Git)",
+  "model_sha256_before": "dfbee16c0b6360ab541f32d620f6557a7c7db1c85c6ebbfa01c816397787de30",
+  "model_sha256_after": "dfbee16c0b6360ab541f32d620f6557a7c7db1c85c6ebbfa01c816397787de30",
+  "model_integrity": true,
+  "model_architecture": "YOLOv8 Small",
+  "ultralytics_version": "8.4.222",
+  "model_classes_by_id": {
+    "0": "Non Reflective",
+    "1": "Reflective"
+  },
+  "dataset_configuration": null,
+  "dataset_audit": {
+    "status": "missing",
+    "test_images_total": 0,
+    "valid_samples": 0,
+    "invalid_samples": 0,
+    "missing_label_files": null,
+    "corrupt_images": null,
+    "invalid_label_files": null,
+    "valid_instances": null,
+    "instances_by_class_id": null,
+    "train_test_overlap_count": null,
+    "errors": [
+      "No project dataset YAML defining train/validation/test splits was found."
+    ],
+    "note": "No test images were scanned because no dataset YAML/test split was available."
+  },
+  "dataset_yaml_candidates": [],
+  "blocking_reason": "No project dataset YAML defining train/validation/test splits was found.",
+  "metrics": null,
+  "mlflow_run_id": null
+}

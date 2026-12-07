@@ -1,0 +1,30 @@
+name: MLOps CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    env:
+      MLFLOW_DB_PASSWORD: validation-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Compile Python
+        run: python -m compileall -q app.py prometheus_metrics.py lineage_tracker.py mlflow_config.py mlflow_test.py scripts tests
+      - name: Validate package imports
+        run: python -c "import polars, streamlit, mlflow, ultralytics, prometheus_client, openlineage.client"
+      - name: Run unit tests
+        run: python -m pytest -q
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+      - name: Run model quality gate
+        run: python scripts/validate_model_quality.py
