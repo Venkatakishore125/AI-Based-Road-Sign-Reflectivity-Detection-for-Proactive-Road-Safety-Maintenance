@@ -110,7 +110,7 @@ try {
 foreach ($service in @(
     @{Name="Grafana health"; Url="http://127.0.0.1:3000/api/health"},
     @{Name="Alertmanager health"; Url="http://127.0.0.1:9093/-/healthy"},
-    @{Name="Marquez API health"; Url="http://127.0.0.1:5011/healthcheck"}
+    @{Name="Marquez API health"; Url="$(if ($env:MARQUEZ_URL) { $env:MARQUEZ_URL.TrimEnd('/') } else { 'http://127.0.0.1:5012' })/healthcheck"}
 )) {
     $response = Get-Http $service.Url
     Add-Check $service.Name ($null -ne $response -and $response.StatusCode -eq 200) $(if ($response) { "HTTP $($response.StatusCode)" } else { "unreachable: $($service.Url)" })
